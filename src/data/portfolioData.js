@@ -1,3 +1,13 @@
+function calculateAge(year, month, day) {
+  const today = new Date();
+  let age = today.getFullYear() - year;
+  const monthDiff = today.getMonth() + 1 - month;
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < day)) {
+    age -= 1;
+  }
+  return age;
+}
+
 export const profile = {
   name: 'Unnikrishnannair R',
   roleTitle: 'UI/UX Designer & Web Developer.',
@@ -22,7 +32,7 @@ export const profile = {
     { label: 'City', value: 'Thiruvananthapuram, Kerala, India' },
   ],
   personalDetailsRight: [
-    { label: 'Age', value: '27' },
+    { label: 'Age', value: String(calculateAge(1996, 12, 28)) },
     { label: 'Degree', value: 'BS Computer' },
     { label: 'Email', value: 'unnikrishnannair7374@gmail.com' },
   ],
