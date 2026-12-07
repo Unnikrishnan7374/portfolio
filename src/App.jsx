@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import AOS from 'aos';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -31,7 +31,7 @@ export default function App() {
   };
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <main className="main">
         <Routes>
@@ -41,6 +41,6 @@ export default function App() {
       </main>
       <Footer />
       <ScrollTop />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
